@@ -7,6 +7,7 @@ import {
   Image,
   Font,
 } from "@react-pdf/renderer";
+import formatDate from "@/utils/formatDate";
 
 Font.register({
   family: "SolaimanLipi",
@@ -24,146 +25,205 @@ Font.register({
 
 const styles = StyleSheet.create({
   page: {
-    padding: 15,
-    fontSize: 8.25,
+    padding: 18,
+    fontSize: 8.5,
     fontFamily: "SolaimanLipi",
     flexDirection: "row",
+    backgroundColor: "#f8faf8",
   },
   half: {
     flex: 1,
-    paddingHorizontal: 15,
+    paddingHorizontal: 12,
     flexDirection: "column",
   },
   divider: {
-    width: 0,
+    width: 1,
     borderLeftWidth: 1,
-    borderLeftColor: "#333",
+    borderLeftColor: "#bdcbc5",
+    marginHorizontal: 3,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
-    gap: 3.75,
+    alignItems: "center",
+    marginBottom: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: "#1f625b",
   },
   logoSection: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 12,
-    paddingBottom: 12,
-    borderBottomWidth: 1.5,
-    borderBottomColor: "#333",
+    paddingBottom: 7,
   },
   logo: {
-    width: 37.5,
-    height: 37.5,
-    marginRight: 9,
+    width: 34,
+    height: 34,
+    marginRight: 8,
   },
   brandName: {
-    fontSize: 16.5,
+    fontSize: 15,
     fontWeight: "bold",
+    color: "#173a3a",
   },
   contactSection: {
-    marginTop: 3,
+    marginTop: 2,
   },
   contactRow: {
     flexDirection: "row",
-    marginTop: 1.5,
+    marginTop: 1,
   },
   contactLabel: {
-    fontSize: 6.75,
-    color: "#4a4a4a",
+    fontSize: 8,
+    color: "#596b68",
   },
   contactValue: {
-    fontSize: 6.75,
-    color: "#333",
+    fontSize: 8,
+    color: "#294744",
   },
   copySection: {
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderWidth: 1,
-    borderTopColor: "#333",
-    display: "flex",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 2,
+    backgroundColor: "#1f4d49",
     alignItems: "center",
     justifyContent: "center",
   },
-  title: {
-    fontSize: 18,
+  copyText: {
+    fontSize: 8,
     fontWeight: "bold",
-    marginBottom: 3,
+    color: "#ffffff",
   },
-  subtitle: {
-    fontSize: 9,
-    color: "#4a4a4a",
+  copyDetails: {
+    alignItems: "flex-end",
+    marginLeft: 8,
+    paddingBottom: 7,
+  },
+  cnNumber: {
+    marginTop: 4,
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#173a3a",
   },
   section: {
-    marginBottom: 12,
+    marginBottom: 10,
   },
   sectionTitle: {
-    fontSize: 10.5,
+    fontSize: 12,
     fontWeight: "bold",
+    color: "#173a3a",
+  },
+  infoHeading: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 2,
+    marginBottom: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
+    backgroundColor: "#eaf1ed",
+  },
+  infoRow: {
+    flexDirection: "row",
+    paddingVertical: 2,
+  },
+  infoLabel: {
+    width: 96,
+    color: "#596b68",
+    fontSize: 10,
+  },
+  infoValue: {
+    flex: 1,
+    color: "#243e3b",
+    fontSize: 10.5,
   },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: 3,
+    paddingVertical: 2.5,
   },
   label: {
-    color: "#4a4a4a",
+    color: "#596b68",
+    fontSize: 8,
   },
   value: {
     fontWeight: "normal",
-  },
-  bold: {
-    fontWeight: "bold",
+    color: "#243e3b",
+    fontSize: 8.5,
   },
   table: {
-    marginTop: 6,
-    marginBottom: 12,
+    marginTop: 3,
+    marginBottom: 6,
+    borderWidth: 1,
+    borderColor: "#d5e0da",
   },
   tableHeader: {
     flexDirection: "row",
-    backgroundColor: "#f5f5f5",
-    padding: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
+    backgroundColor: "#1f4d49",
+    paddingVertical: 5,
+    paddingHorizontal: 4,
   },
   tableRow: {
     flexDirection: "row",
-    padding: 6,
+    paddingVertical: 5,
+    paddingHorizontal: 4,
     borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+    borderBottomColor: "#e4ebe7",
   },
-  col1: { width: "60%" },
-  col2: { width: "5%", textAlign: "center" },
-  col3: { width: "17.5%", textAlign: "right" },
-  col4: { width: "17.5%", textAlign: "right" },
-  col5: { width: "17.5%", textAlign: "right" },
+  tableRowAlt: {
+    backgroundColor: "#f1f6f3",
+  },
+  col1: { width: "43%" },
+  col2: { width: "8%", textAlign: "center" },
+  col3: { width: "15%", textAlign: "right" },
+  col4: { width: "17%", textAlign: "right" },
+  col5: { width: "17%", textAlign: "right" },
   headerText: {
     fontWeight: "bold",
     fontSize: 7.5,
+    color: "#ffffff",
   },
   totalSection: {
-    marginTop: 6,
-    paddingTop: 6,
-    borderTopWidth: 1.5,
-    borderTopColor: "#333",
+    marginTop: 3,
+    paddingTop: 5,
+    paddingHorizontal: 6,
+    borderTopWidth: 1,
+    borderTopColor: "#1f625b",
+    backgroundColor: "#eaf1ed",
   },
   statusBadge: {
     paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 3,
+    paddingVertical: 2,
+    borderRadius: 8,
     alignSelf: "flex-start",
   },
   statusText: {
     fontSize: 7.5,
     fontWeight: "bold",
   },
-  twoColumns: {
-    flexDirection: "row",
-    gap: 15,
+  totalLabel: {
+    fontSize: 9,
+    fontWeight: "bold",
+    color: "#173a3a",
   },
-  column: {
-    flex: 1,
+  totalValue: {
+    fontSize: 10,
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+  signature: {
+    marginTop: "auto",
+    marginBottom: 6,
+    paddingTop: 4,
+    width: 82,
+    alignSelf: "flex-end",
+    alignItems: "center",
+    borderTopWidth: 1,
+    borderTopColor: "#9bada6",
+  },
+  signatureText: {
+    fontSize: 8,
+    color: "#596b68",
   },
 });
 
@@ -188,6 +248,7 @@ function formatCurrency(amount) {
 }
   */
 
+/*
 function formatDate(date) {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
@@ -196,6 +257,25 @@ function formatDate(date) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(date));
+}
+  */
+
+function formatOrderDate(orderDate) {
+  if (!orderDate) {
+    return "N/A";
+  }
+
+  if (typeof orderDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(orderDate)) {
+    const [year, month, day] = orderDate.split("-");
+    return `${day}/${month}/${year}`;
+  }
+
+  const formatted = formatDate(orderDate);
+  if (!formatted || formatted === "Invalid Date") {
+    return "N/A";
+  }
+
+  return formatted;
 }
 
 export default function EntryPDF({ entry }) {
@@ -239,34 +319,20 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
             </View>
           </View>
         </View>
-        <View>
+        <View style={styles.copyDetails}>
           <View style={styles.copySection}>
-            <Text>{isCustomerCopy ? "Customer Copy" : "Office Copy"}</Text>
+            <Text style={styles.copyText}>
+              {isCustomerCopy ? "Customer Copy" : "Office Copy"}
+            </Text>
           </View>
           {entry.cnNumber && (
-            <Text
-              style={{
-                fontSize: 16,
-              }}
-            >
-              {entry.cnNumber}
-            </Text>
+            <Text style={styles.cnNumber}>{entry.cnNumber}</Text>
           )}
         </View>
       </View>
 
       <View style={styles.section}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            marginTop: 8,
-            marginBottom: 8,
-            borderBottomWidth: 1,
-            borderBottomColor: "#ddd",
-          }}
-        >
+        <View style={styles.infoHeading}>
           <Text style={styles.sectionTitle}>
             Customer & Delivery Information
           </Text>
@@ -279,61 +345,48 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
         </View>
         {entry.customer && (
           <>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Name:</Text>
-              <Text style={styles.value}>{entry.customer.name}</Text>
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>Name:</Text>
+              <Text style={styles.infoValue}>{entry.customer.name}</Text>
             </View>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Phone:</Text>
-              <Text style={styles.value}>{entry.customer.mobileNumber}</Text>
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>Phone:</Text>
+              <Text style={styles.infoValue}>
+                {entry.customer.mobileNumber}
+              </Text>
             </View>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Address:</Text>
-              <Text style={styles.value}>{entry.customer.address}</Text>
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>Address:</Text>
+              <Text style={styles.infoValue}>{entry.customer.address}</Text>
             </View>
           </>
         )}
-        <View
-          style={{
-            flexDirection: "row",
-            gap: 3,
-            paddingVertical: 3,
-          }}
-        >
-          <Text style={styles.label}>Shipping Method:</Text>
-          <Text style={styles.value}>{entry.shippingMethod || "N/A"}</Text>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Shipping Method:</Text>
+          <Text style={styles.infoValue}>{entry.shippingMethod || "N/A"}</Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Order Date:</Text>
+          <Text style={styles.infoValue}>
+            {formatOrderDate(entry.orderDate)}
+          </Text>
         </View>
       </View>
 
       <View style={styles.section}>
         <View style={styles.table}>
           <View style={styles.tableHeader}>
-            <Text style={styles.col1}>Product</Text>
+            <Text style={[styles.col1, styles.headerText]}>Product</Text>
             <Text style={[styles.col2, styles.headerText]}>Qty</Text>
             <Text style={[styles.col3, styles.headerText]}>Price</Text>
             <Text style={[styles.col4, styles.headerText]}>Discount</Text>
             <Text style={[styles.col5, styles.headerText]}>Total</Text>
           </View>
           {entry.products.map((item, index) => (
-            <View key={index} style={styles.tableRow}>
+            <View
+              key={index}
+              style={[styles.tableRow, index % 2 === 1 && styles.tableRowAlt]}
+            >
               <Text style={styles.col1}>
                 {item.product?.name || `Product ${index + 1}`}
               </Text>
@@ -365,20 +418,14 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
           </View>
         )}
         <View style={[styles.row, styles.totalSection]}>
-          <Text style={styles.bold}>Total</Text>
-          <Text style={styles.bold}>
+          <Text style={styles.totalLabel}>Total</Text>
+          <Text style={styles.totalValue}>
             {entry.subtotal + entry.shippingCustomer - entry.overallDiscount}
           </Text>
         </View>
       </View>
-      <View
-        style={{
-          marginTop: "auto",
-          flexDirection: "row",
-          justifyContent: "flex-end",
-        }}
-      >
-        <Text>Signature</Text>
+      <View style={styles.signature}>
+        <Text style={styles.signatureText}>Signature</Text>
       </View>
     </View>
   );
