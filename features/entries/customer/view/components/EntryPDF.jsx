@@ -173,7 +173,8 @@ const styles = StyleSheet.create({
   tableRowAlt: {
     backgroundColor: "#f1f6f3",
   },
-  col1: { width: "43%" },
+  col0: { width: "3%", textAlign: "center" },
+  col1: { width: "40%" },
   col2: { width: "8%", textAlign: "center" },
   col3: { width: "15%", textAlign: "right" },
   col4: { width: "17%", textAlign: "right" },
@@ -387,6 +388,7 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
               key={index}
               style={[styles.tableRow, index % 2 === 1 && styles.tableRowAlt]}
             >
+              <Text style={styles.col0}>{index + 1}</Text>
               <Text style={styles.col1}>
                 {item.product?.name || `Product ${index + 1}`}
               </Text>
