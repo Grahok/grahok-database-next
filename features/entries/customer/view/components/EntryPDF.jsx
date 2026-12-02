@@ -1,3 +1,4 @@
+
 import {
   Document,
   Page,
@@ -151,39 +152,87 @@ const styles = StyleSheet.create({
     color: "#243e3b",
     fontSize: 8.5,
   },
+
+  // Modern product table
   table: {
-    marginTop: 3,
-    marginBottom: 6,
+    marginTop: 5,
+    marginBottom: 8,
+    overflow: "hidden",
+    borderRadius: 5,
     borderWidth: 1,
-    borderColor: "#d5e0da",
+    borderColor: "#dce7e1",
+    backgroundColor: "#ffffff",
   },
   tableHeader: {
     flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#1f4d49",
-    paddingVertical: 5,
-    paddingHorizontal: 4,
+    paddingVertical: 8,
+    paddingHorizontal: 7,
   },
   tableRow: {
     flexDirection: "row",
-    paddingVertical: 5,
-    paddingHorizontal: 4,
+    alignItems: "center",
+    minHeight: 29,
+    paddingVertical: 7,
+    paddingHorizontal: 7,
     borderBottomWidth: 1,
-    borderBottomColor: "#e4ebe7",
+    borderBottomColor: "#edf2ef",
   },
   tableRowAlt: {
-    backgroundColor: "#f1f6f3",
+    backgroundColor: "#f5f8f6",
   },
-  col0: { width: "3%", textAlign: "center" },
-  col1: { width: "40%" },
-  col2: { width: "8%", textAlign: "center" },
-  col3: { width: "15%", textAlign: "right" },
-  col4: { width: "17%", textAlign: "right" },
-  col5: { width: "17%", textAlign: "right" },
+  col0: {
+    width: "5%",
+    textAlign: "center",
+  },
+  col1: {
+    width: "37%",
+    paddingRight: 3,
+  },
+  col2: {
+    width: "9%",
+    textAlign: "center",
+  },
+  col3: {
+    width: "15%",
+    textAlign: "right",
+    paddingRight: 3,
+  },
+  col4: {
+    width: "17%",
+    textAlign: "right",
+    paddingRight: 3,
+  },
+  col5: {
+    width: "17%",
+    textAlign: "right",
+  },
   headerText: {
     fontWeight: "bold",
     fontSize: 7.5,
     color: "#ffffff",
   },
+  tableCell: {
+    fontSize: 8,
+    color: "#294744",
+  },
+  tableIndex: {
+    fontSize: 7.5,
+    color: "#84958e",
+  },
+  tableTotal: {
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+  tableFooter: {
+    backgroundColor: "#eaf1ed",
+    paddingVertical: 6,
+    paddingHorizontal: 7,
+    borderTopWidth: 1,
+    borderTopColor: "#d5e2da",
+  },
+
   totalSection: {
     marginTop: 3,
     paddingTop: 5,
@@ -239,39 +288,21 @@ const SITE_NAME = "Grahok";
 const CONTACT_MOBILE = process.env.NEXT_PUBLIC_CONTACT_MOBILE_NUMBER;
 const CONTACT_ADDRESS = process.env.NEXT_PUBLIC_CONTACT_ADDRESS;
 
-/*
-function formatCurrency(amount) {
-  return new Intl.NumberFormat("bn-BD", {
-    style: "currency",
-    currency: "BDT",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-  */
-
-/*
-function formatDate(date) {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(date));
-}
-  */
-
 function formatOrderDate(orderDate) {
   if (!orderDate) {
     return "N/A";
   }
 
-  if (typeof orderDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(orderDate)) {
+  if (
+    typeof orderDate === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(orderDate)
+  ) {
     const [year, month, day] = orderDate.split("-");
     return `${day}/${month}/${year}`;
   }
 
   const formatted = formatDate(orderDate);
+
   if (!formatted || formatted === "Invalid Date") {
     return "N/A";
   }
@@ -320,6 +351,7 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
             </View>
           </View>
         </View>
+
         <View style={styles.copyDetails}>
           <View style={styles.copySection}>
             <Text style={styles.copyText}>
@@ -337,6 +369,7 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
           <Text style={styles.sectionTitle}>
             Customer & Delivery Information
           </Text>
+
           <View style={[styles.statusBadge, { backgroundColor: status.bg }]}>
             <Text style={[styles.statusText, { color: status.color }]}>
               {entry.orderStatus.charAt(0).toUpperCase() +
@@ -344,28 +377,35 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
             </Text>
           </View>
         </View>
+
         {entry.customer && (
           <>
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Name:</Text>
               <Text style={styles.infoValue}>{entry.customer.name}</Text>
             </View>
+
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Phone:</Text>
               <Text style={styles.infoValue}>
                 {entry.customer.mobileNumber}
               </Text>
             </View>
+
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Address:</Text>
               <Text style={styles.infoValue}>{entry.customer.address}</Text>
             </View>
           </>
         )}
+
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Shipping Method:</Text>
-          <Text style={styles.infoValue}>{entry.shippingMethod || "N/A"}</Text>
+          <Text style={styles.infoValue}>
+            {entry.shippingMethod || "N/A"}
+          </Text>
         </View>
+
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Order Date:</Text>
           <Text style={styles.infoValue}>
@@ -374,6 +414,7 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
         </View>
       </View>
 
+      {/* Modern Product Table */}
       <View style={styles.section}>
         <View style={styles.table}>
           <View style={styles.tableHeader}>
@@ -384,49 +425,76 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
             <Text style={[styles.col4, styles.headerText]}>Discount</Text>
             <Text style={[styles.col5, styles.headerText]}>Total</Text>
           </View>
+
           {entry.products.map((item, index) => (
             <View
               key={index}
-              style={[styles.tableRow, index % 2 === 1 && styles.tableRowAlt]}
+              style={[
+                styles.tableRow,
+                index % 2 === 1 && styles.tableRowAlt,
+              ]}
             >
-              <Text style={styles.col0}>{index + 1}</Text>
-              <Text style={styles.col1}>
+              <Text style={[styles.col0, styles.tableIndex]}>
+                {String(index + 1).padStart(2, "0")}
+              </Text>
+
+              <Text style={[styles.col1, styles.tableCell]}>
                 {item.product?.name || `Product ${index + 1}`}
               </Text>
-              <Text style={styles.col2}>{item.quantity}</Text>
-              <Text style={styles.col3}>{item.sellPrice}</Text>
-              <Text style={styles.col4}>{item.discount}</Text>
-              <Text style={styles.col5}>{item.subtotal}</Text>
+
+              <Text style={[styles.col2, styles.tableCell]}>
+                {item.quantity}
+              </Text>
+
+              <Text style={[styles.col3, styles.tableCell]}>
+                {item.sellPrice}
+              </Text>
+
+              <Text style={[styles.col4, styles.tableCell]}>
+                {item.discount}
+              </Text>
+
+              <Text style={[styles.col5, styles.tableCell, styles.tableTotal]}>
+                {item.subtotal}
+              </Text>
             </View>
           ))}
         </View>
+
         <View style={styles.row}>
           <Text style={styles.label}>Subtotal</Text>
           <Text style={styles.value}>{entry.subtotal}</Text>
         </View>
+
         <View style={styles.row}>
           <Text style={styles.label}>Shipping Charge</Text>
           <Text style={styles.value}>
             {entry.shippingCustomer > 0 ? entry.shippingCustomer : "Free"}
           </Text>
         </View>
+
         <View style={styles.row}>
           <Text style={styles.label}>Total Discount</Text>
           <Text style={styles.value}>{entry.totalDiscount}</Text>
         </View>
+
         {entry.courierTax > 0 && (
           <View style={styles.row}>
             <Text style={styles.label}>Courier Tax</Text>
             <Text style={styles.value}>{entry.courierTax}</Text>
           </View>
         )}
+
         <View style={[styles.row, styles.totalSection]}>
           <Text style={styles.totalLabel}>Total</Text>
           <Text style={styles.totalValue}>
-            {entry.subtotal + entry.shippingCustomer - entry.overallDiscount}
+            {entry.subtotal +
+              entry.shippingCustomer -
+              entry.overallDiscount}
           </Text>
         </View>
       </View>
+
       <View style={styles.signature}>
         <Text style={styles.signatureText}>Signature</Text>
       </View>
