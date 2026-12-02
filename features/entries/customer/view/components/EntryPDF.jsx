@@ -377,6 +377,7 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
       <View style={styles.section}>
         <View style={styles.table}>
           <View style={styles.tableHeader}>
+            <Text style={[styles.col0, styles.headerText]}>SL</Text>
             <Text style={[styles.col1, styles.headerText]}>Product</Text>
             <Text style={[styles.col2, styles.headerText]}>Qty</Text>
             <Text style={[styles.col3, styles.headerText]}>Price</Text>
