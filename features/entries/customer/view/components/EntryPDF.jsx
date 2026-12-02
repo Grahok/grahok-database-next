@@ -275,6 +275,23 @@ const styles = StyleSheet.create({
     fontSize: 8,
     color: "#596b68",
   },
+  generatedAt: {
+  marginTop: "auto",
+  marginBottom: 6,
+  paddingTop: 4,
+  alignSelf: "flex-start",
+  borderTopWidth: 1,
+  borderTopColor: "#9bada6",
+},
+generatedAtText: {
+  fontSize: 7,
+  color: "#84958e",
+},
+generatedAtValue: {
+  fontSize: 7.5,
+  fontWeight: "bold",
+  color: "#294744",
+},
 });
 
 const statusConfig = {
@@ -308,6 +325,17 @@ function formatOrderDate(orderDate) {
   }
 
   return formatted;
+}
+
+function getGeneratedAt() {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date());
 }
 
 export default function EntryPDF({ entry }) {
@@ -495,9 +523,26 @@ function EntryPDFContent({ entry, isCustomerCopy }) {
         </View>
       </View>
 
-      <View style={styles.signature}>
-        <Text style={styles.signatureText}>Signature</Text>
-      </View>
+      <View
+  style={{
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    marginTop: "auto",
+    marginBottom: 6,
+  }}
+>
+  <View style={styles.generatedAt}>
+    <Text style={styles.generatedAtText}>Generated at</Text>
+    <Text style={styles.generatedAtValue}>
+      {getGeneratedAt()}
+    </Text>
+  </View>
+
+  <View style={styles.signature}>
+    <Text style={styles.signatureText}>Signature</Text>
+  </View>
+</View>
     </View>
   );
 }
