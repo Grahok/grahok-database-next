@@ -341,6 +341,30 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 
+  // Order note
+  noteSection: {
+    marginBottom: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: "#dce7e1",
+    backgroundColor: "#f5f8f6",
+  },
+
+  noteLabel: {
+    fontSize: 8,
+    fontWeight: "bold",
+    color: "#173a3a",
+    marginBottom: 2,
+  },
+
+  noteText: {
+    fontSize: 8.5,
+    color: "#243e3b",
+    lineHeight: 1.4,
+  },
+
   // Footer
   footer: {
     flexDirection: "row",
@@ -491,6 +515,12 @@ function EntryPDFContent({
   const products = Array.isArray(entry.products)
     ? entry.products
     : [];
+
+  const trimmedNote =
+    entry.note == null ? "" : String(entry.note).trim();
+
+  const shouldShowNote =
+    entry.addNoteInInvoice === true && trimmedNote.length > 0;
 
   return (
     <View style={styles.half}>
@@ -753,6 +783,19 @@ function EntryPDFContent({
           </Text>
         </View>
       </View>
+
+      {/* Order Note */}
+      {shouldShowNote && (
+        <View style={styles.noteSection}>
+          <Text style={styles.noteLabel}>
+            Note:
+          </Text>
+
+          <Text style={styles.noteText}>
+            {trimmedNote}
+          </Text>
+        </View>
+      )}
 
       {/* Footer */}
       <View style={styles.footer}>
