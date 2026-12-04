@@ -56,17 +56,31 @@ async function buildCustomerEntryQuery({
   if (normalizedSearch) {
     const searchRegex = escapeRegex(normalizedSearch);
 
-    const matchedCustomers = await Customer.find({
-      $or: [
-        { name: { $regex: searchRegex, $options: "i" } },
-        { mobileNumber: { $regex: searchRegex, $options: "i" } },
-        { address: { $regex: searchRegex, $options: "i" } },
-      ],
-    })
-      .select("_id")
-      .lean();
+    const [matchedCustomers, matchedProducts] = await Promise.all([
+      Customer.find({
+        $or: [
+          { name: { $regex: searchRegex, $options: "i" } },
+          { mobileNumber: { $regex: searchRegex, $options: "i" } },
+          { address: { $regex: searchRegex, $options: "i" } },
+        ],
+      })
+        .select("_id")
+        .lean(),
+      Product.find({
+        name: { $regex: searchRegex, $options: "i" },
+      })
+        .select("_id")
+        .lean(),
+    ]);
 
-    query.customer = { $in: matchedCustomers.map((customer) => customer._id) };
+    query.$or = [
+      { customer: { $in: matchedCustomers.map((customer) => customer._id) } },
+      {
+        "products.product": {
+          $in: matchedProducts.map((product) => product._id),
+        },
+      },
+    ];
   }
 
   if (normalizedOrderStatus) {
