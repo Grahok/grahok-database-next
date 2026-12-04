@@ -7,8 +7,8 @@ import Product from "@/models/Product";
 import mongooseDocumentToPlainObject from "@/utils/mongooseDocumentToPlainObject";
 import { UTCDate } from "@date-fns/utc";
 
-const DEFAULT_ITEMS_PER_PAGE = 20;
-const MAX_ITEMS_PER_PAGE = 500;
+const DEFAULT_ITEMS_PER_PAGE = 50;
+const MAX_ITEMS_PER_PAGE = 1500;
 
 function getFirstValue(value) {
   return Array.isArray(value) ? value[0] : value;
