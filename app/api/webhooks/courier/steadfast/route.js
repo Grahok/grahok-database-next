@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import * as Sentry from "@sentry/nextjs";
 import { connectToDatabase } from "@/lib/mongoose";
 import CustomerEntry from "@/models/CustomerEntry";
 
@@ -70,12 +71,21 @@ export async function POST(req) {
 
     if (!entry) {
       console.error("Steadfast webhook: entry not found", payload.consignment_id);
+      Sentry.captureMessage("Steadfast webhook: entry not found", {
+        level: "warning",
+        tags: { webhook: "steadfast" },
+        extra: { consignmentId: payload.consignment_id, status: payload.status },
+      });
       return jsonResponse({ status: "error", message: "Entry not found" }, 404);
     }
 
     return jsonResponse({ status: "success", message: "Order status updated" });
   } catch (error) {
     console.error("Steadfast webhook error:", error);
+    Sentry.captureException(error, {
+      tags: { webhook: "steadfast" },
+      extra: { consignmentId: payload?.consignment_id, status: payload?.status },
+    });
     return jsonResponse({ status: "error", message: "Internal server error" }, 500);
   }
 }
