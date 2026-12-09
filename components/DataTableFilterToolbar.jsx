@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { ENTRY_SOURCES } from "@/constants/entrySources";
-import { ORDER_STATUSES } from "@/constants/orderStatuses";
 import {
   Filter,
   Search,
@@ -36,7 +35,8 @@ export default function DataTableToolbar({
   const [fromDate, setFromDate] = useState(filters.fromDate || "");
   const [toDate, setToDate] = useState(filters.toDate || "");
   const [entrySource, setEntrySource] = useState(filters.entrySource || "");
-  const [orderStatus, setOrderStatus] = useState(filters.orderStatus || "");
+  // Order status UI lives in OrderStatusFilterBar; kept here so searches preserve it.
+  const orderStatus = filters.orderStatus || "";
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -44,22 +44,12 @@ export default function DataTableToolbar({
     setFromDate(filters.fromDate || "");
     setToDate(filters.toDate || "");
     setEntrySource(filters.entrySource || "");
-    setOrderStatus(filters.orderStatus || "");
-  }, [
-    filters.search,
-    filters.fromDate,
-    filters.toDate,
-    filters.entrySource,
-    filters.orderStatus,
-  ]);
+  }, [filters.search, filters.fromDate, filters.toDate, filters.entrySource]);
 
-  // Count active filters (excluding search)
-  const activeFilterCount = [
-    fromDate,
-    toDate,
-    entrySource,
-    orderStatus,
-  ].filter(Boolean).length;
+  // Count active filters (excluding search and order status, which has its own toolbar)
+  const activeFilterCount = [fromDate, toDate, entrySource].filter(
+    Boolean
+  ).length;
 
   function handleSubmit(event) {
     if (event) event.preventDefault();
@@ -73,19 +63,19 @@ export default function DataTableToolbar({
     });
   }
 
+  // Order status is controlled by its own toolbar, so clearing keeps it.
   function handleClear() {
     setSearch("");
     setFromDate("");
     setToDate("");
     setEntrySource("");
-    setOrderStatus("");
 
     onApplyFilters?.({
       search: "",
       fromDate: "",
       toDate: "",
       entrySource: "",
-      orderStatus: "",
+      orderStatus,
     });
   }
 
@@ -102,13 +92,12 @@ export default function DataTableToolbar({
     if (key === "fromDate") setFromDate("");
     if (key === "toDate") setToDate("");
     if (key === "entrySource") setEntrySource("");
-    if (key === "orderStatus") setOrderStatus("");
 
     onApplyFilters?.(updates);
   }
 
   const hasAnyFilter = Boolean(
-    search.trim() || fromDate || toDate || entrySource || orderStatus
+    search.trim() || fromDate || toDate || entrySource
   );
 
   return (
@@ -201,31 +190,6 @@ export default function DataTableToolbar({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {/* Order Status */}
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-foreground">
-                  Order Status
-                </label>
-                <Select
-                  value={orderStatus || "ALL"}
-                  onValueChange={(val) =>
-                    setOrderStatus(val === "ALL" ? "" : val)
-                  }
-                >
-                  <SelectTrigger className="h-9 text-xs sm:text-sm w-full bg-background">
-                    <SelectValue placeholder="All Statuses" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="ALL">All Statuses</SelectItem>
-                    {ORDER_STATUSES.map((status) => (
-                      <SelectItem key={status} value={status}>
-                        {status}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
               {/* Entry Source */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-medium text-foreground">
@@ -321,21 +285,6 @@ export default function DataTableToolbar({
               <button
                 type="button"
                 onClick={() => removeFilter("search")}
-                className="hover:bg-muted-foreground/20 rounded-full p-0.5"
-              >
-                <X className="size-3" />
-              </button>
-            </Badge>
-          ) : null}
-          {orderStatus ? (
-            <Badge
-              variant="secondary"
-              className="text-[11px] font-normal gap-1 pl-2 pr-1 py-0.5"
-            >
-              Status: {orderStatus}
-              <button
-                type="button"
-                onClick={() => removeFilter("orderStatus")}
                 className="hover:bg-muted-foreground/20 rounded-full p-0.5"
               >
                 <X className="size-3" />

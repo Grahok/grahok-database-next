@@ -39,6 +39,7 @@ import DataTablePagination from "@/components/DataTablePagination";
 import rowsPerPageArray from "@/constants/rowsPerPageArray";
 import { formatCurrency, getColumns, getStatusBadgeVariant } from "./columns";
 import DataTableToolbar from "@/components/DataTableFilterToolbar";
+import OrderStatusFilterBar from "@/components/OrderStatusFilterBar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import formatDate from "@/utils/formatDate";
 import ConfirmDialog from "@/components/ConfirmDialog";
@@ -376,6 +377,13 @@ export function DataTable({ data = [], pagination, filters }) {
           </span>
         </div>
       </div>
+
+      {/* Order Status Toolbar */}
+      <OrderStatusFilterBar
+        value={filters?.orderStatus || ""}
+        isPending={isPending}
+        onChange={(orderStatus) => updateQuery({ orderStatus, page: 1 })}
+      />
 
       {/* Filter Toolbar */}
       <DataTableToolbar
